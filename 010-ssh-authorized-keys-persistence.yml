@@ -1,0 +1,8 @@
+id: LDE-010
+title: SSH authorized_keys modified via sudo
+level: high
+mitre: [T1098.004]
+description: Adding an SSH key to an account is a common persistence technique after initial access. Any privileged command touching authorized_keys should be reviewed and matched to an approved change.
+match:
+  event: sudo_command
+  command|re: 'authorized_keys'
