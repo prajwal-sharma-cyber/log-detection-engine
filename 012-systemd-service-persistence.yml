@@ -1,0 +1,12 @@
+id: LDE-012
+title: Systemd service persistence via sudo
+level: high
+mitre: [T1543.002]
+description: >
+  A privileged command creating or enabling a systemd service. A new
+  enabled unit runs at boot with the privileges in its unit file, so
+  verify the unit's ExecStart path and owner against an approved change
+  before the next reboot.
+match:
+  event: sudo_command
+  command|re: '(systemctl\s+(enable|link)|/etc/systemd/system/|/lib/systemd/system/)'

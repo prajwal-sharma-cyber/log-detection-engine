@@ -1,0 +1,12 @@
+id: LDE-011
+title: Cron persistence installed via sudo
+level: high
+mitre: [T1053.003]
+description: >
+  A privileged command editing crontab or writing into a cron directory.
+  Scheduled tasks are a classic way to survive reboots after initial
+  access, so any change should match an approved change ticket and the
+  job's command should be read before it next runs.
+match:
+  event: sudo_command
+  command|re: '(crontab\s|/etc/cron|/var/spool/cron)'

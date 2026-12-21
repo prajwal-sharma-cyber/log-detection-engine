@@ -16,7 +16,7 @@ SOC analysts and detection engineers spend their days writing and tuning rules l
 - **YAML rules** with field modifiers: `|contains`, `|startswith`, `|endswith`, `|re`, `|in`, `|not`
 - **Thresholds** over sliding time windows, grouped by any field, optionally counting *distinct* values (password spraying)
 - **Correlation** with `followed_by` (for example, a brute force followed by a successful login from the same address)
-- **9 ready-made rules** mapped to ATT&CK: T1110.001, T1110.003, T1078, T1078.003, T1136.001, T1098, T1548.003, T1059.004
+- **12 ready-made rules** mapped to ATT&CK: T1110.001, T1110.003, T1078, T1078.003, T1136.001, T1098, T1098.004, T1548.003, T1059.004, T1053.003, T1543.002 (persistence rules LDE-010 to LDE-012: see [docs/persistence-rules.md](docs/persistence-rules.md))
 - **Reports**: console summary, JSON for other tools, and a self-contained HTML report
 - **Synthetic log generator** with five planted attack scenarios, plus **pytest** tests and GitHub Actions CI
 - Exit code 1 when high or critical alerts fire, so it can be used in scripts and pipelines
