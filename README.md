@@ -75,7 +75,7 @@ threshold:
   distinct: user
 ```
 
-See [docs/writing-rules.md](docs/writing-rules.md) for every option.
+See [docs/writing-rules.md](docs/writing-rules.md) for every option, and the **[detection coverage map](docs/coverage-map.md)** for all 12 rules mapped to ATT&CK tactics/techniques with honest gaps.
 
 ## How it works
 
