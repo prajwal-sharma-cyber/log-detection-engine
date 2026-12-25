@@ -104,9 +104,21 @@ log-detection-engine/
 └── pyproject.toml                installs a `detect` command: pip install -e .
 ```
 
+## Windows Security events
+
+Windows estates export Security events as JSON rather than `auth.log`.
+`src/windows_events.py` normalises EventIDs 4624, 4625, 4720, 4732 and 4740
+(logon success/failure, account created, group member added, lockout) and
+flags remote logon types, so the same account-attack reasoning applies:
+
+```bash
+python src/windows_events.py data/sample_windows_events.json
+```
+
+Details: [docs/windows-events.md](docs/windows-events.md).
+
 ## Ideas to extend it
 
-- Add a parser for Windows Security events exported as JSON (4624, 4625, 4720, 4732)
 - Convert real rules from the public Sigma repository into this format
 - Send critical alerts to a Discord or Slack webhook
 - Add GeoIP enrichment for source addresses
